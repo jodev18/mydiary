@@ -1,0 +1,15 @@
+{% extends 'diary/base.html' %}
+
+{% block content %}
+<div class="jumbotron bg-light p-5 rounded">
+    <h1 class="display-4">Welcome to My Diary</h1>
+    <p class="lead">Keep track of your thoughts and experiences in your personal digital diary.</p>
+    {% if user.is_authenticated %}
+        <a class="btn btn-primary btn-lg" href="{% url 'diary:entry_list' %}">View My Entries</a>
+        <a class="btn btn-success btn-lg ms-2" href="{% url 'diary:entry_create' %}">Write New Entry</a>
+    {% else %}
+        <a class="btn btn-primary btn-lg" href="{% url 'login' %}">Login</a>
+        <a class="btn btn-secondary btn-lg ms-2" href="{% url 'diary:register' %}">Sign Up</a>
+    {% endif %}
+</div>
+{% endblock %}

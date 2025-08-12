@@ -1,0 +1,31 @@
+{% extends 'diary/base.html' %}
+
+{% block title %}{{ entry.title }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header d-flex justify-content-between">
+        <h3>{{ entry.title }}</h3>
+        <div>
+            <a href="{% url 'diary:entry_update' entry.pk %}" class="btn btn-sm btn-outline-primary">Edit</a>
+            <a href="{% url 'diary:entry_delete' entry.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="mb-3">
+            {{ entry.content|linebreaks }}
+        </div>
+        <hr>
+        <small class="text-muted">
+            Created: {{ entry.created_at|date:"F d, Y H:i" }}
+            {% if entry.updated_at != entry.created_at %}
+                | Updated: {{ entry.updated_at|date:"F d, Y H:i" }}
+            {% endif %}
+        </small>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a href="{% url 'diary:entry_list' %}" class="btn btn-secondary">← Back to Entries</a>
+</div>
+{% endblock %}

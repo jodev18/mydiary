@@ -1,0 +1,18 @@
+{% extends 'diary/base.html' %}
+
+{% block title %}Delete Entry{% endblock %}
+
+{% block content %}
+<h2>Delete Entry</h2>
+
+<div class="alert alert-warning">
+    <p>Are you sure you want to delete "{{ entry.title }}"?</p>
+    <p class="mb-0">This action cannot be undone.</p>
+</div>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a href="{% url 'diary:entry_detail' entry.pk %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}
